@@ -4,7 +4,7 @@ import (
 	"github.com/OckiFals/hello/db"
 	t "github.com/OckiFals/hello/template"
 
-	c "github.com/OckiFals/hello/controllers"
+	"github.com/OckiFals/hello/controllers"
 	"github.com/labstack/echo"
 	"github.com/labstack/echo/middleware"
 )
@@ -23,14 +23,9 @@ func main() {
 	e.Renderer = t.Templates()
 
 	// // Why bootstrap.min.css, bootstrap.min.js, jquery.min.js?
-	// http.Handle("/", http.FileServer(http.Dir("./assets/css")))
-	// http.Handle("/assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("assets"))))
-	// e.Static("/", "assets")
+	e.Static("/assets", "assets")
 
-	// controllers init
-	controllers := c.Controller{DB: db.DbManager()}
-
-	// Route => controllers
+	// Route => controller
 	e.GET("/", controllers.Home).Name = "home"
 	e.GET("/about", controllers.About).Name = "about"
 	e.GET("/users", controllers.Users).Name = "users"
