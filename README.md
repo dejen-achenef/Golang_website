@@ -8,8 +8,6 @@ Run and Debug: launch.json.
 ### MySQL Database Service
 file: hello.sql -> new database: hello
 
-Copy and Paste,
-
 file: hello.sql -> new database: hello_test
 
 ### Users Table
@@ -21,7 +19,7 @@ file: hello.sql -> new database: hello_test
 | subali | user123 |
 
 ### Router
-This using Router.
+This using router.
 
 Der Schlaganfall 03.10.2018-heute. Dirilis 7 Januari 2020. Coding ini agak lupa. Bertahap.
 
