@@ -1,16 +1,19 @@
 # Hello
+Golang Echo templates.
 
-## Golang Echo templates.
+## Visual Studio Code
 
-### Visual Studio Code
-Run and Debug: launch.json.
+### Run and Debug: launch.json.
 
-### MySQL Database Service
+## MySQL Database
+
+### Database
 file: hello.sql -> new database: hello
 
+### Testing
 file: hello.sql -> new database: hello_test
 
-### Users Table
+## User Tables
 
 | Username | Password |
 | --- | --- |
@@ -18,8 +21,44 @@ file: hello.sql -> new database: hello_test
 | sugriwa | user123 |
 | subali | user123 |
 
-### Router
+## Router
 This using router.
+
+## Use it
+
+### Compile and run Go program
+```
+$ go run main.go
+```
+
+or,
+
+#### Build compiles the packages
+
+```
+$ go build
+```
+
+- On Linux or Mac:
+
+```
+$ ./hello
+```
+
+- On  Windows:
+
+```
+$ hello.exe
+```
+
+## TODO List
+- test
+- CSRF
+- session.GetUser() to session.GetAuth()
+- session: IsAdmin, IsUser and IsAuth
+- list pagination with next, previous, first and last
+- Mutex: BankAccount
+- too much
 
 Der Schlaganfall 03.10.2018-heute. Dirilis 7 Januari 2020. Coding ini agak lupa. Bertahap.
 
