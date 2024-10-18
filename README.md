@@ -1,16 +1,22 @@
 # Hello
-Golang Echo templates.
+Golang Echo for templates.
 
-## Visual Studio Code
+### Visual Studio Code
 
-### Run and Debug: launch.json.
+#### Run and Debug: launch.json.
 
-## MySQL Database
+## Getting Started
+First, clone the repo:
+```bash
+$ git clone <repository-url>
+```
 
-### Database
+### Setting MySQL database
+
+#### Database
 file: hello.sql -> new database: hello
 
-### Testing
+#### Testing
 file: hello.sql -> new database: hello_test
 
 ## User Tables
@@ -24,9 +30,9 @@ file: hello.sql -> new database: hello_test
 ## Router
 This using router.
 
-## Use it
+### Running app
 
-### Compile and run Go program
+#### Compile and run Go program
 ```
 $ go run main.go
 ```
