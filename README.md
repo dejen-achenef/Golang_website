@@ -24,6 +24,36 @@ file: hello.sql -> new database: hello_test
 ## Router
 This using router.
 
+## httpexpect: Test for Debug
+This using debug.
+
+Optional. Default value @debug: {true} or {1}.
+
+1. function debug (bool)
+
+    @function debug: {true} or {false}
+
+2. os.Setenv("debug", ...)
+
+    - @debug: {true} or {1}
+
+        ```
+        os.Setenv("debug", "true")
+        ```
+        or,
+        ```
+        os.Setenv("debug", "1")
+        ```
+
+    - @debug: {false} or {0}
+        ```
+        os.Setenv("debug", "false")
+        ```
+        or,
+        ```
+        os.Setenv("debug", "0")
+        ```
+
 ## Use it
 
 ### Compile and run Go program
@@ -41,15 +71,15 @@ $ go build
 
 - On Linux or Mac:
 
-```
-$ ./hello
-```
+    ```
+    $ ./hello
+    ```
 
 - On  Windows:
 
-```
-$ hello.exe
-```
+    ```
+    $ hello.exe
+    ```
 
 #### Test the packages
 
@@ -65,7 +95,6 @@ $ go test github.com/ockibagusp/hello/test -v
 
 ## TODO List
 - mock unit test
-- CSRF: no testing
 - session.GetUser() to session.GetAuth()
 - session: IsAdmin, IsUser and IsAuth
 - list pagination with next, previous, first and last
