@@ -1,22 +1,16 @@
 # Hello
-Golang Echo and html template.
+Golang Echo templates.
 
-### Visual Studio Code
+## Visual Studio Code
 
-#### Run and Debug: launch.json.
+### Run and Debug: launch.json.
 
-## Getting Started
-First, clone the repo:
-```bash
-$ git clone <repository-url>
-```
+## MySQL Database
 
-### Setting MySQL database
-
-#### Database
+### Database
 file: hello.sql -> new database: hello
 
-#### Testing
+### Testing
 file: hello.sql -> new database: hello_test
 
 ## User Tables
@@ -60,9 +54,9 @@ Optional. Default value @debug: {true} or {1}.
         os.Setenv("debug", "0")
         ```
 
-### Running app
+## Use it
 
-#### Compile and run Go program
+### Compile and run Go program
 ```
 $ go run main.go
 ```
