@@ -1,7 +1,6 @@
 package test
 
 import (
-	"fmt"
 	"net/http"
 	"regexp"
 	"testing"
@@ -81,6 +80,10 @@ func TestCreateUserController(t *testing.T) {
 		method int                // method: 1=GET or 2=POST
 		form   types.UserForm
 		status int
+
+		// flash message
+		flashSuccess bool
+		flashError   bool
 	}{
 		{
 			name:   "users [auth] to GET create it success",
@@ -103,6 +106,8 @@ func TestCreateUserController(t *testing.T) {
 			form:   userForm,
 			// HTTP response status: 200 OK
 			status: http.StatusOK,
+			// flash message success
+			flashSuccess: true,
 		},
 		// Database: " Error 1062: Duplicate entry 'sugriwa@wanara.com' for key 'users.email_UNIQUE' "
 		{
@@ -112,6 +117,8 @@ func TestCreateUserController(t *testing.T) {
 			form:   userForm,
 			// HTTP response status: 400 Bad Request
 			status: http.StatusBadRequest,
+			// flash message error
+			flashError: true,
 		},
 	}
 
@@ -125,12 +132,31 @@ func TestCreateUserController(t *testing.T) {
 					WithForm(test.form).
 					Expect().
 					Status(test.status)
+
+				if test.flashSuccess {
+					successMessage := result.Body().Raw()
+
+					regex := regexp.MustCompile(`[<strong>message:</strong> (.*)]`)
+					match := regex.FindString(successMessage)
+
+					assert.NotNil(t, match)
+				}
 			} else if test.method == POST {
 				result = expect.POST("/users/add").
 					WithForm(test.form).
 					WithFormField("X-CSRF-Token", csrfToken).
 					Expect().
 					Status(test.status)
+
+				if test.flashError {
+					errorMessage := result.Body().Raw()
+
+					expected := "<strong>error:</strong> Error 1062: Duplicate entry"
+					regex := regexp.MustCompile(expected)
+					match := regex.FindString(errorMessage)
+
+					assert.Equal(t, expected, match)
+				}
 			} else {
 				panic("method: 1=GET or 2=POST")
 			}
@@ -251,10 +277,6 @@ func TestUpdateUserController(t *testing.T) {
 		path   string             // id=string. Exemple, id="1"
 		form   types.UserForm
 		status int
-
-		// flash message
-		flashSuccess bool
-		flashError   bool
 	}{
 		{
 			name:   "users [auth] to GET update it success",
@@ -274,11 +296,8 @@ func TestUpdateUserController(t *testing.T) {
 				Email:    "rahwana@rakshasa.com",
 				Name:     "Rahwana",
 			},
-			// redirect @route: /users
 			// HTTP response status: 200 OK
 			status: http.StatusOK,
-			// flash message success
-			flashSuccess: true,
 		},
 		{
 			name:   "users [auth] to GET update it failure: 1 session and no-id",
@@ -330,26 +349,6 @@ func TestUpdateUserController(t *testing.T) {
 					WithFormField("X-CSRF-Token", csrfToken).
 					Expect().
 					Status(test.status)
-
-				if test.flashSuccess {
-					successMessage := result.Body().Raw()
-					// <strong>message:</strong> success update user: rahwana!
-					regex := regexp.MustCompile(`[<strong>message:</strong> (.*)]`)
-					match := regex.FindString(successMessage)
-
-					fmt.Println(match)
-					assert.NotNil(t, match)
-				}
-
-				// if test.flashError {
-				// 	errorMessage := result.Body().Raw()
-
-				// 	expected := "<strong>error:</strong> Error 1062: Duplicate entry"
-				// 	regex := regexp.MustCompile(expected)
-				// 	match := regex.FindString(errorMessage)
-
-				// 	assert.Equal(t, expected, match)
-				// }
 			} else {
 				panic("method: 1=GET or 2=POST")
 			}
