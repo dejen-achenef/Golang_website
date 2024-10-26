@@ -31,7 +31,6 @@ func (controller *Controller) Users(c echo.Context) error {
 
 	if session.Values["is_auth_type"] == -1 {
 		log.Warn("for GET to users without no-session [@route: /login]")
-		middleware.SetFlashError(c, "login!")
 		log.Warn("END request method GET for users: [-]failure")
 		return c.Redirect(http.StatusFound, "/login")
 	}
@@ -50,20 +49,7 @@ func (controller *Controller) Users(c echo.Context) error {
 		"name":    "Users",
 		"nav":     "users", // (?)
 		"session": session,
-		/*
-			"flash": echo.Map{"message": ..., "flash": ...}
-
-			or,
-
-			"flash_message": ....
-			"flash_error": ....
-		*/
-
-		"flash": echo.Map{
-			"message": middleware.GetFlashSuccess(c),
-			"error":   middleware.GetFlashError(c),
-		},
-		"users": users,
+		"users":   users,
 	})
 }
 
@@ -93,7 +79,7 @@ func (controller *Controller) CreateUser(c echo.Context) error {
 				// HTTP response status: 400 Bad Request
 				return c.HTML(http.StatusBadRequest, err.Error())
 			}
-			// City and District ?
+			// Kota dan Keb. ?
 			city = uint(city64)
 		}
 
@@ -128,20 +114,9 @@ func (controller *Controller) CreateUser(c echo.Context) error {
 		*/
 		if err != nil {
 			log.Warnf("for POST to create user without validation.Errors: `%v`", err)
-			middleware.SetFlashError(c, err.Error())
-
-			cities, _ := models.City{}.FindAll(controller.DB)
 			log.Warn("END request method POST for create user: [-]failure")
-			// HTTP response status: 400 Bad Request
-			return c.Render(http.StatusBadRequest, "users/user-add.html", echo.Map{
-				"name":        "User Add",
-				"nav":         "user Add", // (?)
-				"session":     session,
-				"flash_error": middleware.GetFlashError(c),
-				"csrf":        c.Get("csrf"),
-				"cities":      cities,
-				"is_new":      true,
-			})
+			/// HTTP response status: 400 Bad Request
+			return c.HTML(http.StatusBadRequest, err.Error())
 		}
 
 		// Password Hash
@@ -165,24 +140,12 @@ func (controller *Controller) CreateUser(c echo.Context) error {
 		if _, err := user.Save(controller.DB); err != nil {
 			log.WithField("user_failure", user).
 				Warn("for POST to create user without models.User: nil")
-			middleware.SetFlashError(c, err.Error())
-
-			cities, _ := models.City{}.FindAll(controller.DB)
 			log.Warn("END request method POST for create user: [-]failure")
 			// HTTP response status: 400 Bad Request
-			return c.Render(http.StatusBadRequest, "users/user-add.html", echo.Map{
-				"name":        "User Add",
-				"nav":         "user Add", // (?)
-				"session":     session,
-				"csrf":        c.Get("csrf"),
-				"flash_error": middleware.GetFlashError(c),
-				"cities":      cities,
-				"is_new":      true,
-			})
+			return c.HTML(http.StatusBadRequest, err.Error())
 		}
 
 		log.WithField("user_success", user).Info("models.User: [+]success")
-		middleware.SetFlashSuccess(c, fmt.Sprintf("success new user: %s!", user.Username))
 		log.Info("END request method POST for create user: [+]success")
 		return c.Redirect(http.StatusMovedPermanently, "/users")
 	}
@@ -200,13 +163,12 @@ func (controller *Controller) CreateUser(c echo.Context) error {
 
 	log.Info("END request method GET for create user: [+]success")
 	return c.Render(http.StatusOK, "users/user-add.html", echo.Map{
-		"name":        "User Add",
-		"nav":         "user Add", // (?)
-		"session":     session,
-		"csrf":        c.Get("csrf"),
-		"flash_error": middleware.GetFlashError(c),
-		"cities":      cities,
-		"is_new":      true,
+		"name":    "User Add",
+		"nav":     "user Add", // (?)
+		"session": session,
+		"csrf":    c.Get("csrf"),
+		"cities":  cities,
+		"is_new":  true,
 	})
 }
 
@@ -225,8 +187,6 @@ func (controller *Controller) ReadUser(c echo.Context) error {
 	})
 	if session.Values["is_auth_type"] == -1 {
 		log.Warn("for GET to read user without no-session [@route: /login]")
-		middleware.SetFlashError(c, "login!")
-		log.Warn("END request method GET for read user: [-]failure")
 		return c.Redirect(http.StatusFound, "/login")
 	}
 
@@ -282,6 +242,8 @@ func (controller *Controller) UpdateUser(c echo.Context) error {
 	})
 	if session.Values["is_auth_type"] == -1 {
 		log.Warn("for GET to update user without no-session [@route: /login]")
+		middleware.SetFlashError(c, "login!")
+		log.Warn("END request method GET for update user: [-]failure")
 		return c.Redirect(http.StatusFound, "/login")
 	}
 
@@ -297,8 +259,20 @@ func (controller *Controller) UpdateUser(c echo.Context) error {
 			log.Warnf(
 				"for POST to update user without c.Bind() errors: `%v`", err,
 			)
+			middleware.SetFlashError(c, err.Error())
+
+			cities, _ := models.City{}.FindAll(controller.DB)
 			log.Warn("END request method POST for update user: [-]failure")
-			return c.HTML(http.StatusBadRequest, err.Error())
+			// HTTP response status: 405 Method Not Allowed
+			return c.Render(http.StatusNotAcceptable, "users/user-view.html", echo.Map{
+				"name":        fmt.Sprintf("User: %s", user.Name),
+				"nav":         fmt.Sprintf("User: %s", user.Name), // (?)
+				"session":     session,
+				"csrf":        c.Get("csrf"),
+				"flash_error": middleware.GetFlashError(c),
+				"user":        user,
+				"cities":      cities,
+			})
 		}
 
 		// _, err = user.Update(...): be able
@@ -306,12 +280,24 @@ func (controller *Controller) UpdateUser(c echo.Context) error {
 			log.Warnf(
 				"for POST to update user without models.User{}.Update() errors: `%v`", err,
 			)
+			middleware.SetFlashError(c, err.Error())
+
+			cities, _ := models.City{}.FindAll(controller.DB)
 			log.Warn("END request method POST for update user: [-]failure")
 			// HTTP response status: 405 Method Not Allowed
-			return c.HTML(http.StatusNotAcceptable, err.Error())
+			return c.Render(http.StatusNotAcceptable, "users/user-view.html", echo.Map{
+				"name":        fmt.Sprintf("User: %s", user.Name),
+				"nav":         fmt.Sprintf("User: %s", user.Name), // (?)
+				"session":     session,
+				"csrf":        c.Get("csrf"),
+				"flash_error": middleware.GetFlashError(c),
+				"user":        user,
+				"cities":      cities,
+			})
 		}
 
 		log.WithField("user_update", user).Info("models.User: [+]success")
+		middleware.SetFlashSuccess(c, fmt.Sprintf("success update user: %s!", user.Username))
 		log.Info("END request method POST for update user: [+]success")
 		return c.Redirect(http.StatusMovedPermanently, "/users")
 	}
@@ -342,12 +328,13 @@ func (controller *Controller) UpdateUser(c echo.Context) error {
 
 	log.Info("END request method GET for update user: [+]success")
 	return c.Render(http.StatusOK, "users/user-view.html", echo.Map{
-		"name":    fmt.Sprintf("User: %s", user.Name),
-		"nav":     fmt.Sprintf("User: %s", user.Name), // (?)
-		"session": session,
-		"csrf":    c.Get("csrf"),
-		"user":    user,
-		"cities":  cities,
+		"name":        fmt.Sprintf("User: %s", user.Name),
+		"nav":         fmt.Sprintf("User: %s", user.Name), // (?)
+		"session":     session,
+		"flash_error": middleware.GetFlashError(c),
+		"csrf":        c.Get("csrf"),
+		"user":        user,
+		"cities":      cities,
 	})
 }
 
