@@ -1,4 +1,4 @@
-# Hello
+# golang-website-example
 Golang Echo and html template.
 
 ### Visual Studio Code
@@ -14,10 +14,10 @@ $ git clone <repository-url>
 ### Setting MySQL database
 
 #### Database
-file: hello.sql -> new database: hello
+file: golang-website-example.sql -> new database: golang-website-example
 
 #### Testing
-file: hello.sql -> new database: hello_test
+file: golang-website-example.sql -> new database: golang-website-example_test
 
 ## User Tables
 
@@ -78,25 +78,25 @@ $ go build
 - On Linux or Mac:
 
     ```
-    $ ./hello
+    $ ./golang-website-example
     ```
 
 - On  Windows:
 
     ```
-    $ hello.exe
+    $ golang-website-example.exe
     ```
 
 #### Test the packages
 
 ```
-$ go test github.com/ockibagusp/hello/test
+$ go test github.com/ockibagusp/golang-website-example/test
 ```
 
 or, verbose output (-v) flag:
 
 ```
-$ go test github.com/ockibagusp/hello/test -v
+$ go test github.com/ockibagusp/golang-website-example/test -v
 ```
 
 ## TODO List
