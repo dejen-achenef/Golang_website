@@ -1,6 +1,8 @@
 # golang-website-example
 Golang Echo and html template.
 
+> move GitHub repository for hello to [golang-website-example](#)
+
 ### Visual Studio Code
 
 #### Run and Debug: launch.json.
