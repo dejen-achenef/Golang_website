@@ -92,13 +92,13 @@ $ go build
 #### Test the packages
 
 ```
-$ go test github.com/ockibagusp/golang-website-example/test
+$ go test github.com/ockibagusp/golang-website-example/tests
 ```
 
 or, verbose output (-v) flag:
 
 ```
-$ go test github.com/ockibagusp/golang-website-example/test -v
+$ go test github.com/ockibagusp/golang-website-example/tests -v
 ```
 
 ## TODO List
@@ -110,7 +110,6 @@ $ go test github.com/ockibagusp/golang-website-example/test -v
 
 - Admin user button: delete not for admin
 - Admin user search
-- move test to tests
 - mock unit test
 - list pagination with next, previous, first and last
 - moves files function Server and NewServer, etc.
