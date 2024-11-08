@@ -13,12 +13,12 @@ First, clone the repo:
 $ git clone <repository-url>
 ```
 
-### Setting MySQL database
+## Setting MySQL database
 
-#### Database
+### Database
 file: golang-website-example.sql -> new database: golang-website-example
 
-#### Testing
+### Testing
 file: golang-website-example.sql -> new database: golang-website-example_test
 
 ## Users Table
@@ -28,6 +28,33 @@ file: golang-website-example.sql -> new database: golang-website-example_test
 | admin | admin123 | yes |
 | sugriwa | user123 | no |
 | subali | user123 | no |
+
+## Running app
+
+### Compile and run Go program
+```
+$ go run main.go
+```
+
+or,
+
+### Build compiles the packages
+
+```
+$ go build
+```
+
+- On Linux or Mac:
+
+    ```
+    $ ./golang-website-example
+    ```
+
+- On  Windows:
+
+    ```
+    $ golang-website-example.exe
+    ```
 
 ## Router
 This using router.
@@ -62,34 +89,7 @@ Optional. Default value @debug: {true} or {1}.
         os.Setenv("debug", "0")
         ```
 
-### Running app
-
-#### Compile and run Go program
-```
-$ go run main.go
-```
-
-or,
-
-#### Build compiles the packages
-
-```
-$ go build
-```
-
-- On Linux or Mac:
-
-    ```
-    $ ./golang-website-example
-    ```
-
-- On  Windows:
-
-    ```
-    $ golang-website-example.exe
-    ```
-
-#### Test the packages
+### Test the packages
 
 ```
 $ go test github.com/ockibagusp/golang-website-example/tests
@@ -108,20 +108,14 @@ $ go test github.com/ockibagusp/golang-website-example/tests -v
     Restore | Delete Permanently
 
 - Admin user button: delete not for admin
-- Admin user search
-- mock unit test
-- list pagination with next, previous, first and last
-- moves files function Server and NewServer, etc.
-- Mutex: BankAccount
-- docker
 - too much
 
 ## Operating System (with me)
 ### Linux:
-- Fedora 35 Workstation
+- Fedora 36 Workstation
 
 ### Go:
-- go1.16.11 linux/amd64
+- go1.18.5 linux/amd64
 
 ### MySQL:
 - mysql  Ver 8.0.27 for Linux on x86_64 (Source distribution)
