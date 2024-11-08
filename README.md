@@ -3,6 +3,9 @@ Golang Echo and html template.
 
 > move GitHub repository for hello to [golang-website-example](#)
 
+- [x] Website is ok
+- [ ] **Test failed: All from Session and CSRF.**
+
 ### Visual Studio Code
 
 #### Run and Debug: launch.json.
