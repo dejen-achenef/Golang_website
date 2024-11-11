@@ -110,7 +110,6 @@ Air is yet another live-reloading command line utility for Go applications in de
     button:
     Restore | Delete Permanently
 
-- Admin user button: delete not for admin
 - too much
 
 ## Operating System (with me)
