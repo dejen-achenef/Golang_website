@@ -3,6 +3,9 @@ Golang Echo and html template.
 
 > move GitHub repository for hello to [golang-website-example](#)
 
+- [x] Website is ok
+- [ ] **Test failed: All from Session and CSRF.**
+
 ### Visual Studio Code
 
 #### Run and Debug: launch.json.
@@ -113,11 +116,7 @@ $ go test ./tests -run=TestHomeController
 Air is yet another live-reloading command line utility for Go applications in development.
 
 ## TODO List
-- Admin Users: delete table User `deleted_at` @route: /users/admin/delete
-
-    button:
-    Restore | Delete Permanently
-
+- mock
 - too much
 
 ## Operating System (with me)
