@@ -116,7 +116,6 @@ $ go test ./tests -run=TestHomeController
 Air is yet another live-reloading command line utility for Go applications in development.
 
 ## TODO List
-- mock unit test
 - too much
 
 ## Operating System (with me)
